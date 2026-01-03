@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>重庆远聚药业有限公司 | 渝聚堂 - 道地中药饮片</title>
+    <style>
+        /* --- 全局变量与重置 --- */
+        :root {
+            --primary-color: #9e1c22; /* 取自Logo的朱红 */
+            --text-dark: #333333;
+            --text-light: #666666;
+            --bg-light: #f9f9f9;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: var(--white);
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+
+        /* --- 排版工具 --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        h2.section-title {
+            font-size: 32px;
+            text-align: center;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+            font-weight: bold;
+        }
+
+        p.section-subtitle {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 50px;
+            font-size: 16px;
+            letter-spacing: 2px;
+        }
+
+        /* --- 导航栏 --- */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo img {
+            height: 150px; /* 根据实际Logo调整 */
+            width: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .btn-contact {
+            background-color: var(--primary-color);
+            color: var(--white) !important;
+            padding: 10px 25px;
+            border-radius: 4px;
+        }
+
+        .btn-contact:hover {
+            background-color: #7a151a;
+        }
+
+        /* --- Hero Banner (首屏) --- */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1629196914375-f7e48f477b6d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'); /* 只有一张示例背景图，实际需替换 */
+            background-size: cover;
+            background-position: center;
+            height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+        }
+
+        .hero-content p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            border: 2px solid var(--white);
+            padding: 12px 40px;
+            color: var(--white);
+            font-size: 18px;
+            border-radius: 50px;
+        }
+
+        .hero-btn:hover {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        /* --- 关于我们 --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .about-text p {
+            margin-bottom: 15px;
+            color: var(--text-light);
+            text-align: justify;
+        }
+
+        .about-img img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* --- 产品展示 --- */
+        .products {
+            background-color: var(--bg-light);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            transition: 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        .product-icon {
+            font-size: 40px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .product-card h3 {
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .product-card p {
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        /* --- 优势特点 (图标处使用了emoji代替图标字体，方便直接使用) --- */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            text-align: center;
+        }
+
+        .feature-item h3 {
+            margin: 15px 0;
+        }
+
+        /* --- 页脚 --- */
+        footer {
+            background-color: #1a1a1a;
+            color: #ccc;
+            padding: 60px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-info h4 {
+            color: var(--white);
+            margin-bottom: 20px;
+            font-size: 18px;
+            border-left: 3px solid var(--primary-color);
+            padding-left: 10px;
+        }
+
+        .footer-info p {
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid #333;
+            padding-top: 20px;
+            font-size: 12px;
+        }
+
+        /* --- 响应式调整 --- */
+        @media (max-width: 768px) {
+            .nav-links { display: none; } /* 移动端简化：隐藏菜单 */
+            .about-grid, .footer-grid, .features-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-content h1 { font-size: 32px; }
+            .hero { height: 400px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <img src="/log.png" alt="渝聚堂 Logo">
+                </div>
+                <div class="nav-links">
+                    <a href="#home">首页</a>
+                    <a href="#about">关于我们</a>
+                    <a href="#products">产品中心</a>
+                    <a href="#contact" class="btn-contact">联系我们</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>渝聚堂 · 远聚药业</h1>
+            <p>传承中药精粹，坚守道地品质</p>
+            <a href="#about" class="hero-btn">了解更多</a>
+        </div>
+    </section>
+
+    <section class="section-padding" id="about">
+        <div class="container">
+            <h2 class="section-title">关于远聚</h2>
+            <p class="section-subtitle">Chongqing Yuanju Pharmaceutical</p>
+            
+            <div class="about-grid">
+                <div class="about-text">
+                    <h3>扎根巴渝，匠心制药</h3>
+                    <p>重庆远聚药业有限公司坐落于风景秀丽的<strong>重庆市开州区白鹤街道</strong>。作为一家专注于中医药健康产业的现代化企业，我们始终秉承“渝聚堂”的品牌精神。</p>
+                    <p>公司依托开州得天厚厚的地理环境与丰富的中草药资源，致力于高品质<strong>中药饮片</strong>的生产与研发。我们坚持传统炮制工艺与现代生产技术相结合，确保每一味药材都安全、有效、道地。</p>
+                    <p>远聚药业，不仅是药品的制造者，更是中医药文化的传承者与传播者。</p>
+                </div>
+                <div class="about-img">
+                    <img src="/95238.jpg" alt="药业生产环境">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding products" id="products">
+        <div class="container">
+            <h2 class="section-title">核心业务</h2>
+            <p class="section-subtitle">Products & Services</p>
+
+            <div class="product-grid">
+                <div class="product-card">
+                    <span class="product-icon">🌿</span>
+                    <h3>中药饮片生产</h3>
+                    <p>严格筛选道地药材，遵循古法炮制，提供高品质切片、粉末及原药材。</p>
+                </div>
+                <div class="product-card">
+                    <span class="product-icon">⚗️</span>
+                    <h3>标准化加工</h3>
+                    <p>拥有现代化的GMP生产车间，严格的质量检测体系，确保产品合格率。</p>
+                </div>
+                <div class="product-card">
+                    <span class="product-icon">📦</span>
+                    <h3>供应链服务</h3>
+                    <p>为医院、药房及诊所提供稳定的中药材供应，物流高效直达。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <div class="container">
+            <h2 class="section-title">品牌承诺</h2>
+            <p class="section-subtitle">Why Choose Yu Ju Tang</p>
+            
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div style="font-size: 3rem; color: #9e1c22;">🎯</div>
+                    <h3>选材道地</h3>
+                    <p>源头直采，品质可溯</p>
+                </div>
+                <div class="feature-item">
+                    <div style="font-size: 3rem; color: #9e1c22;">🔨</div>
+                    <h3>工艺精湛</h3>
+                    <p>遵古炮制，精益求精</p>
+                </div>
+                <div class="feature-item">
+                    <div style="font-size: 3rem; color: #9e1c22;">🛡️</div>
+                    <h3>严格质检</h3>
+                    <p>层层把关，安全放心</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-info">
+                    <h4>重庆远聚药业有限公司</h4>
+                    <p><strong>品牌名称：</strong>渝聚堂 (Yu Ju Tang)</p>
+                    <p><strong>公司地址：</strong>重庆市开州区白鹤街道</p>
+                    <p><strong>主营业务：</strong>中药饮片生产与销售</p>
+                </div>
+                <div class="footer-info">
+                    <h4>联系我们</h4>
+                    <p>欢迎各界合作伙伴莅临指导或致电咨询。</p>
+                    <p>📞 电话：023-XXXX XXXX (请替换为真实电话)</p>
+                    <p>📧 邮箱：info@yuanju.com (请替换为真实邮箱)</p>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2024 重庆远聚药业有限公司 版权所有.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
